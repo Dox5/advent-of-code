@@ -61,7 +61,7 @@ fn main() -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests {
+mod day02tests {
     use super::*;
     use googletest::prelude::{eq, expect_that, gtest};
 

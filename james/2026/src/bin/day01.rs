@@ -119,7 +119,7 @@ fn main() -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests {
+mod day01tests {
     use super::*;
     use googletest::prelude::{container_eq, expect_that, gtest, pat, unordered_elements_are};
 
