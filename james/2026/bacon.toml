@@ -74,6 +74,17 @@ background = true
 show_command_error_code = true
 scroll_anchor = "auto"
 
+[jobs.run_day_04]
+command = [
+    "cargo", "run", "--bin", "day04"
+    # put launch parameters for your program behind a `--` separator
+]
+need_stdout = true
+allow_warnings = true
+background = true
+show_command_error_code = true
+scroll_anchor = "auto"
+
 # You may define here keybindings that would be specific to
 # a project, for example a shortcut to launch a specific job.
 # Shortcuts to internal functions (scrolling, toggling, etc.)
@@ -84,4 +95,5 @@ c = "job:clippy" # comment this to have 'c' run clippy on only the default targe
 F = "job:format"
 "2" = "job:run_day_02"
 "3" = "job:run_day_03"
+"4" = "job:run_day_04"
 
