@@ -38,30 +38,23 @@ fn constant_over_bar_code(bar_code: &str, offset: usize, step: usize) -> Option<
         .chars()
         .skip(offset)
         .step_by(step)
-        .fold(Some('?'), |acc, c| {
-            match acc {
-                Some(prev) => {
-                    if prev == '?' {
-                        // If we previously found a question mark then take whatever 'c'
-                        // is (which may still be a question mark). This is then the only
-                        // value that could possibly be used in this position
-                        Some(c)
-                    } else if c == '?' {
-                        // If we found another question mark then keep whatever we
-                        // had before (either a resolved value for the question mark
-                        // or holding the question mark)
-                        Some(prev)
-                    } else if prev == c {
-                        // Same character as before so no conflict
-                        Some(prev)
-                    } else {
-                        // Conflict, no valid pattern can be created here
-                        None
-                    }
-                }
-
-                // We've hit a conflict previously so propagate it
-                None => None,
+        .try_fold('?', |prev, c| {
+            if prev == '?' {
+                // If we previously found a question mark then take whatever 'c'
+                // is (which may still be a question mark). This is then the only
+                // value that could possibly be used in this position
+                Some(c)
+            } else if c == '?' {
+                // If we found another question mark then keep whatever we
+                // had before (either a resolved value for the question mark
+                // or holding the question mark)
+                Some(prev)
+            } else if prev == c {
+                // Same character as before so no conflict
+                Some(prev)
+            } else {
+                // Conflict, no valid pattern can be created here
+                None
             }
         })
 }
@@ -146,10 +139,6 @@ impl BarCode {
     fn instructions(&self) -> &str {
         &self.pattern
     }
-
-    fn len(&self) -> usize {
-        self.length
-    }
 }
 
 impl Display for BarCode {
@@ -198,7 +187,7 @@ fn main() -> Result<()> {
                 .resolve()
                 .ok_or_else(|| anyhow!("failed to resolved barcode"))
         })
-        .with_context(|| format!("long bar code failed to resolve"))?;
+        .context("long bar code failed to resolve")?;
     let full_bar_code_min_total_pattern = bar_code.instructions().len();
     println!("Minimum pattern length for full bar code: {full_bar_code_min_total_pattern}");
 
